@@ -6,6 +6,34 @@ from pathlib import Path
 
 from tqdm import tqdm
 
+from sources.base import save_archive_file
+
+# Get initial overview of its contents
+def inspect_archive(archive_path: str | Path, limit: int = 30) -> None:
+    path = Path(archive_path)
+
+    if not path.is_file():
+        raise FileNotFoundError(f"Archive not found: {path}")
+
+    size_gb = path.stat().st_size / (1024 ** 3)
+
+    print(f"Archive: {path.name}")
+    print(f"Size: {size_gb:.2f} GiB")
+    print(f"Location: {path.resolve()}")
+    print("\nFirst archive entries:")
+
+    with tarfile.open(path, mode="r|*") as archive:
+        for index, member in enumerate(archive):
+            if index >= limit:
+                break
+
+            entry_type = "directory" if member.isdir() else "file"
+            print(
+                f"{entry_type:9} "
+                f"{member.size:12,} bytes  "
+                f"{member.name}"
+            )
+
 # Identifying dataset to a specified size, ensuring that all hard negatives are included in the sample and the rest of the sample is filled with easy negatives.
 def identifying_dataset(
     dataset: pd.DataFrame, sample_size: int, random_state: int = 42
@@ -42,7 +70,8 @@ def sampling_dataset(
     easy_negatives_dataset: pd.DataFrame,
     hard_negative_dir: str,
     easy_negative_dir: str,
-    data_dir: str
+    data_dir: str,
+    tar_mode: str = "r|gz"
 ) -> None:
     easy_negative_dir_path = Path(easy_negative_dir)
     hard_negative_dir_path = Path(hard_negative_dir)
@@ -75,7 +104,7 @@ def sampling_dataset(
     found = set()
 
     # Stream through the archive once instead of unpacking everything.
-    with tarfile.open(data_dir, mode="r|gz") as archive:
+    with tarfile.open(data_dir, mode=tar_mode) as archive:
         for member in tqdm(archive, desc="Scanning archive"):
             if not member.isfile():
                 continue
@@ -85,19 +114,14 @@ def sampling_dataset(
             if filename not in targets:
                 continue
 
-            source = archive.extractfile(member)
+            saved = save_archive_file(
+                archive=archive,
+                member=member,
+                destinations=targets[filename]
+            )
 
-            if source is None:
-                continue
-
-            with source:
-                content = source.read()
-
-            for destination in targets[filename]:
-                with destination.open("wb") as output:
-                    output.write(content)
-
-            found.add(filename)
+            if saved:
+                found.add(filename)
 
     missing = set(targets) - found
     extracted = sum(len(targets[name]) for name in found)

@@ -3,3 +3,7 @@
 # Large Common Voice datasets
 data/raw/common_voice/
 data/processed/common_voice/
+
+# Large LibriSpeech datasets
+data/raw/librispeech/
+data/processed/librispeech/

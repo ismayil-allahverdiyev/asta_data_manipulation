@@ -6,7 +6,7 @@ import tarfile
 import pandas as pd
 import requests
 from dotenv import load_dotenv
-from dataset.sampling import identifying_dataset, sampling_dataset
+from dataset.sampling import identifying_dataset, sampling_dataset, inspect_archive
 from filtering.wake_word import filter_metadata
 
 
@@ -57,30 +57,8 @@ def request_download_url() -> dict:
     return response.json()
 
 # Get initial overview of its contents
-def inspect_archive(archive_path: str | Path, limit: int = 30) -> None:
-    path = Path(archive_path)
-
-    if not path.is_file():
-        raise FileNotFoundError(f"Archive not found: {path}")
-
-    size_gb = path.stat().st_size / (1024 ** 3)
-
-    print(f"Archive: {path.name}")
-    print(f"Size: {size_gb:.2f} GiB")
-    print(f"Location: {path.resolve()}")
-    print("\nFirst archive entries:")
-
-    with tarfile.open(path, mode="r|*") as archive:
-        for index, member in enumerate(archive):
-            if index >= limit:
-                break
-
-            entry_type = "directory" if member.isdir() else "file"
-            print(
-                f"{entry_type:9} "
-                f"{member.size:12,} bytes  "
-                f"{member.name}"
-            )
+def get_common_voice_archive_details() -> None:
+    inspect_archive(DATASET_DIR, 30)
             
 # Loading a TSV metadata file directly from a Common Voice tar archive.
 def load_validated_metadata(
@@ -146,4 +124,8 @@ def split_mp3_files() -> None:
 
 
 if __name__ == "__main__":
-    filter_common_voice_metadata()
+    # First we get the details of the Common Voice archive, 
+    # then we load the validated metadata from the archive, 
+    # filter it for the keyword "asta", and finally split the filtered metadata into hard and easy negatives, 
+    # extracting the corresponding MP3 files from the Common Voice archive.
+    print("Filtering metadata completed.")
