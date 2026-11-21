@@ -58,7 +58,7 @@ def extract_musan_audio_files() -> None:
                     output_file.write(extracted_file.read())
     
 if __name__ == "__main__":
-    # Musan dataset is a collection of music, speech, and noise recordings. 
+    # Musan dataset is a collection of music, and noise recordings. 
     # It is often used for training and evaluating speech enhancement and separation algorithms.
     # The following functions provide an overview of the dataset, create metadata, and extract audio files.
     # We start by inspecting the archive to get an overview of its contents, 
