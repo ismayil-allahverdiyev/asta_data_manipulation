@@ -7,3 +7,7 @@ data/processed/common_voice/
 # Large LibriSpeech datasets
 data/raw/librispeech/
 data/processed/librispeech/
+
+# Large Musan datasets
+data/raw/musan/
+data/processed/musan/
