@@ -8,9 +8,9 @@ from filtering.wake_word import filter_metadata
 
 DATASET_DIR = Path("C:/Users/Isi/Downloads/train-clean-360.tar.gz")
 LIBRISPEECH_METADATA_PATH = Path("./data/raw/librispeech/librispeech_metadata.tsv")
-LIBRISPEECH_LABELED_METADATA_PATH = Path("./data/processed/librispeech/librispeech_labeled_metadata.tsv")
-EASY_NEGATIVE_DIR = Path("./data/processed/librispeech/easy_negatives")
-HARD_NEGATIVE_DIR = Path("./data/processed/librispeech/hard_negatives")
+LIBRISPEECH_LABELED_METADATA_PATH = Path("./data/extracted/librispeech/librispeech_labeled_metadata.tsv")
+EASY_NEGATIVE_DIR = Path("./data/extracted/librispeech/easy_negatives")
+HARD_NEGATIVE_DIR = Path("./data/extracted/librispeech/hard_negatives")
 
 def get_libri_speech_archive_details() -> None:
     inspect_archive(DATASET_DIR, 30)

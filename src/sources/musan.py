@@ -5,8 +5,8 @@ import pandas as pd
 from dataset.sampling import inspect_archive
 
 DATASET_DIR = Path("C:/Users/Isi/Downloads/musan.tar.gz")
-MUSAN_METADATA_PATH = Path("./data/processed/musan/musan_metadata.tsv")
-MUSAN_EASY_NEGATIVE_DIR = Path("./data/processed/musan/easy_negatives")
+MUSAN_METADATA_PATH = Path("./data/extracted/musan/musan_metadata.tsv")
+MUSAN_EASY_NEGATIVE_DIR = Path("./data/extracted/musan/easy_negatives")
 
 # Get initial overview of its contents
 def get_musan_dataset_archive_details() -> None:

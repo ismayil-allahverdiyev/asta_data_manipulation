@@ -2,12 +2,15 @@
 
 # Large Common Voice datasets
 data/raw/common_voice/
-data/processed/common_voice/
+data/extracted/common_voice/
 
 # Large LibriSpeech datasets
 data/raw/librispeech/
-data/processed/librispeech/
+data/extracted/librispeech/
 
 # Large Musan datasets
 data/raw/musan/
-data/processed/musan/
+data/extracted/musan/
+
+# Raw positive datasets
+data/raw/positives

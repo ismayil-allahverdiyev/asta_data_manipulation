@@ -18,11 +18,11 @@ DATASET_ID = "cmu5jplf300nwmh07iqvk9leo"
 DATASET_DIR = "C:/Users/Isi/Downloads/1789502799671-cv-corpus-27.0-2026-09-11-en.tar.gz"
 METADATA_DIR = "./data/raw/common_voice/validated.tsv"
 COMMON_VOICE_LABELED_METADATA_PATH = (
-    "./data/processed/common_voice/common_voice_labeled.tsv"
+    "./data/extracted/common_voice/common_voice_labeled.tsv"
 )
 
-HARD_NEGATIVE_DIR = "./data/processed/common_voice/hard_negatives"
-EASY_NEGATIVE_DIR = "./data/processed/common_voice/easy_negatives"
+HARD_NEGATIVE_DIR = "./data/extracted/common_voice/hard_negatives"
+EASY_NEGATIVE_DIR = "./data/extracted/common_voice/easy_negatives"
 
 def get_dataset_info() -> dict:
     url = f"{BASE_URL}/datasets/{DATASET_ID}"
