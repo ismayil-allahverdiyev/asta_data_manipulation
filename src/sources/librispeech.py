@@ -6,21 +6,15 @@ import pandas as pd
 from dataset.sampling import identifying_dataset, inspect_archive, sampling_dataset
 from filtering.wake_word import filter_metadata
 
-DATASET_DIR = Path("C:/Users/Isi/Downloads/train-clean-360.tar.gz")
-LIBRISPEECH_METADATA_PATH = Path("./data/raw/librispeech/librispeech_metadata.tsv")
-LIBRISPEECH_LABELED_METADATA_PATH = Path("./data/extracted/librispeech/librispeech_labeled_metadata.tsv")
-EASY_NEGATIVE_DIR = Path("./data/extracted/librispeech/easy_negatives")
-HARD_NEGATIVE_DIR = Path("./data/extracted/librispeech/hard_negatives")
+def get_libri_speech_archive_details(config: dict) -> None:
+    inspect_archive(config["librispeech"]["archive_path"], 30)
 
-def get_libri_speech_archive_details() -> None:
-    inspect_archive(DATASET_DIR, 30)
-    
-def get_libri_speech_archive_size() -> None:
+def get_libri_speech_archive_size(config: dict) -> None:
     total_folders = 0
     total_subfolders = 0
     total_files = 0
         
-    with tarfile.open(DATASET_DIR, "r|gz") as archive:
+    with tarfile.open(config["librispeech"]["archive_path"], "r|gz") as archive:
         for member in archive:
             if member.isfile() and member.name.endswith("flac"):
                 total_files += 1
@@ -38,10 +32,10 @@ def get_libri_speech_archive_size() -> None:
     print(f"Total files inside LibriSpeech: {total_files:,}")
 
 # Create a metadata file for the LibriSpeech dataset, then we can filter it for the keyword "asta".
-def create_raw_libri_speech_metadata() -> None:
+def create_raw_libri_speech_metadata(config: dict) -> None:
     metadata = []
     
-    with tarfile.open(DATASET_DIR, "r|gz") as archive:
+    with tarfile.open(config["librispeech"]["archive_path"], "r|gz") as archive:
         for member in archive:
             if member.isfile() and member.name.endswith("trans.txt"):
                 extracted_file = archive.extractfile(member)
@@ -57,20 +51,20 @@ def create_raw_libri_speech_metadata() -> None:
                             metadata.append((file_id, f"{member.name.rsplit('/', 1)[0]}/{file_id}.flac", file_id, transcription))
     
     metadata_df = pd.DataFrame(metadata, columns=["file_id", "path", "sentence_id", "sentence"])
-    metadata_df.to_csv(LIBRISPEECH_METADATA_PATH, index=False, sep="\t",)
+    metadata_df.to_csv(config["librispeech"]["metadata_path"], index=False, sep="\t",)
 
 # Custom filter the LibriSpeech metadata for the keyword "asta" and create a new metadata file with only the relevant entries.
-def custom_filter_libri_speech_metadata() -> None:
+def custom_filter_libri_speech_metadata(config: dict) -> None:
     filter_metadata(
         keyword="asta",
-        read_directory=LIBRISPEECH_METADATA_PATH,
-        write_directory=LIBRISPEECH_LABELED_METADATA_PATH
+        read_directory=config["librispeech"]["metadata_path"],
+        write_directory=config["librispeech"]["custom_metadata_path"]
     )
 
-def split_flac_files() -> None:
+def split_flac_files(config: dict) -> None:
     res = identifying_dataset(
         dataset=pd.read_csv(
-            LIBRISPEECH_LABELED_METADATA_PATH, sep="\t"
+            config["librispeech"]["custom_metadata_path"], sep="\t"
         ),
         sample_size=104014,
         random_state=42,
@@ -82,9 +76,9 @@ def split_flac_files() -> None:
     sampling_dataset(
         hard_negatives_dataset=res["hard_negatives"],
         easy_negatives_dataset=res["easy_negatives"],
-        hard_negative_dir=HARD_NEGATIVE_DIR,
-        easy_negative_dir=EASY_NEGATIVE_DIR,
-        data_dir=DATASET_DIR,
+        hard_negative_dir=Path(config["librispeech"]["hard_negative_dir"]),
+        easy_negative_dir=Path(config["librispeech"]["easy_negative_dir"]),
+        data_dir=config["librispeech"]["archive_path"],
         tar_mode="r:gz"
     )
     

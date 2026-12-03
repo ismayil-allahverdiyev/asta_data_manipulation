@@ -3,7 +3,7 @@ import pandas as pd
 
 def test_common_voice_data() -> None:
     metadata_path = Path(
-        "data/extracted/common_voice/common_voice_labeled.tsv"
+        "data/manifest/common_voice/common_voice_labeled.tsv"
     )
 
     df = pd.read_csv(metadata_path, sep="\t", low_memory=False)

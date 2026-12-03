@@ -12,20 +12,8 @@ from filtering.wake_word import filter_metadata
 
 load_dotenv()
 
-
-BASE_URL = "https://mozilladatacollective.com/api"
-DATASET_ID = "cmu5jplf300nwmh07iqvk9leo"
-DATASET_DIR = "C:/Users/Isi/Downloads/1789502799671-cv-corpus-27.0-2026-09-11-en.tar.gz"
-METADATA_DIR = "./data/raw/common_voice/validated.tsv"
-COMMON_VOICE_LABELED_METADATA_PATH = (
-    "./data/extracted/common_voice/common_voice_labeled.tsv"
-)
-
-HARD_NEGATIVE_DIR = "./data/extracted/common_voice/hard_negatives"
-EASY_NEGATIVE_DIR = "./data/extracted/common_voice/easy_negatives"
-
-def get_dataset_info() -> dict:
-    url = f"{BASE_URL}/datasets/{DATASET_ID}"
+def get_dataset_info(config: dict) -> dict:
+    url = f"{config['common_voice']['base_url']}/datasets/{config['common_voice']['dataset_ID']}"
 
     response = requests.get(url, timeout=30)
     response.raise_for_status()
@@ -33,7 +21,7 @@ def get_dataset_info() -> dict:
     return response.json()
 
 # Run this URL to request a link to install the whole mozill common voice archive
-def request_download_url() -> dict:
+def request_download_url(config: dict) -> dict:
     """Request an authenticated, temporary download URL."""
     api_key = os.getenv("MDC_API_KEY")
 
@@ -42,7 +30,7 @@ def request_download_url() -> dict:
             "MDC_API_KEY is not set. Configure your API key first."
         )
 
-    url = f"{BASE_URL}/datasets/{DATASET_ID}/download"
+    url = f"{config['common_voice']['base_url']}/datasets/{config['common_voice']['dataset_ID']}/download"
 
     response = requests.post(
         url,
@@ -57,16 +45,17 @@ def request_download_url() -> dict:
     return response.json()
 
 # Get initial overview of its contents
-def get_common_voice_archive_details() -> None:
-    inspect_archive(DATASET_DIR, 30)
+def get_common_voice_archive_details(config: dict) -> None:
+    inspect_archive(config["common_voice"]["archive_path"], 30)
             
 # Loading a TSV metadata file directly from a Common Voice tar archive.
 def load_validated_metadata(
+    config: dict,
     archive_path: str | Path,
     filename: str = "validated.tsv",
 ) -> pd.DataFrame:
     archive_path = Path(archive_path)
-    output_dir = Path("./data/raw/common_voice")
+    output_dir = Path(config["common_voice"]["folder_path"])
 
     if not archive_path.is_file():
         raise FileNotFoundError(f"Archive not found: {archive_path}")
@@ -94,18 +83,18 @@ def load_validated_metadata(
     return pd.read_csv(output_path, sep="\t")
 
 # Filtering metadata to seperate into easy and hard negatives
-def filter_common_voice_metadata() -> None:
+def filter_common_voice_metadata(config: dict) -> None:
     filter_metadata(
         keyword="asta",
-        read_directory=METADATA_DIR,
-        write_directory=COMMON_VOICE_LABELED_METADATA_PATH
+        read_directory=config["common_voice"]["metadata_path"],
+        write_directory=config["common_voice"]["custom_metadata_path"]
     )
 
 # Splitting the filtered metadata into hard and easy negatives, and extracting the corresponding MP3 files from the Common Voice archive.
-def split_mp3_files() -> None:
+def split_mp3_files(config: dict) -> None:
     res = identifying_dataset(
         dataset=pd.read_csv(
-            COMMON_VOICE_LABELED_METADATA_PATH, sep="\t"
+            config["common_voice"]["custom_metadata_path"], sep="\t"
         ),
         sample_size=100000,
         random_state=42,
@@ -117,9 +106,9 @@ def split_mp3_files() -> None:
     sampling_dataset(
         hard_negatives_dataset=res["hard_negatives"],
         easy_negatives_dataset=res["easy_negatives"],
-        hard_negative_dir=HARD_NEGATIVE_DIR,
-        easy_negative_dir=EASY_NEGATIVE_DIR,
-        data_dir=DATASET_DIR
+        hard_negative_dir=config["common_voice"]["hard_negative_dir"],
+        easy_negative_dir=config["common_voice"]["easy_negative_dir"],
+        data_dir=config["common_voice"]["archive_path"],
     )
 
 
