@@ -3,6 +3,8 @@ common_voice:
   folder_name: "./data/raw/common_voice"
   hard_negative_dir: "data/extracted/common_voice/hard_negatives"
   easy_negative_dir: "data/extracted/common_voice/easy_negatives"
+  extracted_path: "data/extracted/common_voice"
+  processed_path: "data/processed/common_voice"
   metadata_path: "./data/raw/common_voice/validated.tsv"
   custom_metadata_path: "./data/manifest/common_voice/common_voice_labeled.tsv"
   dataset_ID: "cmu5jplf300nwmh07iqvk9leo"
@@ -12,10 +14,14 @@ librispeech:
   archive_path: "C:/Users/Isi/Downloads/train-clean-360.tar.gz"
   hard_negative_dir: "data/extracted/librispeech/hard_negatives"
   easy_negative_dir: "data/extracted/librispeech/easy_negatives"
+  extracted_path: "data/extracted/librispeech"
+  processed_path: "data/processed/librispeech"
   metadata_path: "./data/raw/librispeech/librispeech_metadata.tsv"
   custom_metadata_path: "./data/manifest/librispeech/librispeech_labeled_metadata.tsv"
 
 musan:
   archive_path: "C:/Users/Isi/Downloads/musan.tar.gz"
   easy_negative_dir: "data/extracted/musan/easy_negatives"
+  extracted_path: "data/extracted/musan"
+  processed_path: "data/processed/musan"
   metadata_path: "./data/manifest/musan/musan_metadata.tsv"

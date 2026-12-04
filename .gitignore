@@ -19,3 +19,8 @@ data/raw/positives
 data/manifests/common_voice/
 data/manifests/librispeech/
 data/manifests/musan/
+
+# Large processed datasets
+data/processed/common_voice/
+data/processed/librispeech/
+data/processed/musan/
