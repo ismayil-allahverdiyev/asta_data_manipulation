@@ -15,6 +15,15 @@ data/extracted/musan/
 # Raw positive datasets
 data/raw/positives
 
+# Processed positive datasets
+data/processed/positives
+
+# Raw negative datasets
+data/raw/negatives
+
+# Processed negative datasets
+data/processed/negatives
+
 # Manifest files
 data/manifests/common_voice/
 data/manifests/librispeech/

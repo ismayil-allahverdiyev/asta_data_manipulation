@@ -25,3 +25,11 @@ musan:
   extracted_path: "data/extracted/musan"
   processed_path: "data/processed/musan"
   metadata_path: "./data/manifest/musan/musan_metadata.tsv"
+
+positives:
+  processed_path: "data/processed/positives"
+  positives_dir: "data/raw/positives"
+
+negatives:
+  processed_path: "data/processed/negatives"
+  negatives_dir: "data/raw/negatives"
