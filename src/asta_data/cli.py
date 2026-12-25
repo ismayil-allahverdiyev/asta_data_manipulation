@@ -1,5 +1,5 @@
 from asta_data.config import load_config
-from audio.convert import callback_function_convert
+from audio.inspect import callback_function_inspect
 
 configs={};
 
@@ -10,4 +10,4 @@ def main():
 if __name__ == "__main__":
     main()
     
-    callback_function_convert(configs)
+    callback_function_inspect(configs)

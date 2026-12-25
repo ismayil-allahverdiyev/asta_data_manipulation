@@ -83,7 +83,7 @@ def m4a_process_pipeline_audio(input_path: str, output_path: str):
     """
 
     input_path = Path(input_path)
-    output_path = Path(output_path).with_suffix(".m4a")
+    output_path = Path(output_path).with_suffix(".wav")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
